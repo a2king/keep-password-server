@@ -142,6 +142,6 @@ docker compose up -d --build
 
 现网库类型按运维报告为 SQLite，文件在 `/app/data` 数据卷。代码含 PostgreSQL 咨询锁分支，但未在生产 Postgres 上实测，不能当作已验收。设备绑定验证码限流不要用生产用户真发邮件做回归。
 
-官网 Edge 扩展按钮指向同源 `/api/edge-store`（Caddy 已反代 `/api/*`），由应用 302 到 `EDGE_STORE_URL`。该值是非秘密的商店详情 URL，默认已写在后端配置；前端 JS/文档不含扩展 ID。
+官网 Chrome / Edge 扩展按钮分别指向同源 `/api/chrome-store` 与 `/api/edge-store`（Caddy 已反代 `/api/*`），由应用 302 到 `CHROME_STORE_URL`、`EDGE_STORE_URL`。这两个值是非秘密的商店详情 URL，默认已写在后端配置；前端 JS/文档不含扩展 ID。
 
 客户端默认地址在 `SyncDefaults.ProductionBaseUrls`，按同样的顺序排列。开发可用 `KEEP_PASSWORD_SYNC_URL` 或逗号分隔的 `KEEP_PASSWORD_SYNC_URLS` 覆盖。已经绑定过的设备仍用当时保存的地址。

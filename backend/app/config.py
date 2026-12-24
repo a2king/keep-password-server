@@ -99,8 +99,12 @@ class Config:
     # 设备配对：会话有效期与每个账号 10 分钟内最多发起次数。
     PAIRING_TTL_SECONDS = int(os.environ.get("PAIRING_TTL_SECONDS", "600"))
     PAIRING_PER_10_MIN = int(os.environ.get("PAIRING_PER_10_MIN", "10"))
-    # 非秘密：Edge 加载项详情 URL。只给后端 302 用，不要写进前端源码。
+    # 非秘密：商店详情 URL。只给后端 302 用，不要写进前端源码。
     EDGE_STORE_URL = os.environ.get(
         "EDGE_STORE_URL",
         "https://microsoftedge.microsoft.com/addons/detail/lbkhkkkmnbhnnmimhadmjappokdfkpgd",
+    )
+    CHROME_STORE_URL = os.environ.get(
+        "CHROME_STORE_URL",
+        "https://chromewebstore.google.com/detail/keep-password/ecbikdbafaiflkgkniadmgeoklaaadfd?hl=zh-CN",
     )
