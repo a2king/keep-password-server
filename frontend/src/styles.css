@@ -816,3 +816,232 @@ a {
     font-size: 0.74rem;
   }
 }
+
+.kp-download {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 28px 72px;
+}
+
+.kp-download-hero {
+  padding: 36px 36px 32px;
+  border: 1px solid var(--kp-line);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top right, rgba(21, 84, 192, 0.12), transparent 36%),
+    var(--kp-panel);
+}
+
+.kp-download-hero h1 {
+  margin: 0 0 12px;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+  color: var(--kp-ink);
+}
+
+.kp-download-hero .lead {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--kp-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.kp-download-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.kp-download-meta span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--kp-accent-soft);
+  color: var(--kp-accent);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.kp-download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kp-download-note {
+  margin: 16px 0 0;
+  color: var(--kp-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.kp-download-note a,
+.kp-download-links a {
+  color: var(--kp-accent);
+  text-decoration: none;
+}
+
+.kp-download-steps code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 0.08em 0.35em;
+  border-radius: 6px;
+  background: var(--kp-accent-soft);
+  border: 1px solid var(--kp-line);
+}
+
+.kp-download-note a:hover,
+.kp-download-links a:hover {
+  text-decoration: underline;
+}
+
+.kp-download-section {
+  margin-top: 36px;
+}
+
+.kp-download-heading h2 {
+  margin: 0 0 8px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  color: var(--kp-ink);
+}
+
+.kp-download-heading p {
+  margin: 0 0 16px;
+  max-width: 44rem;
+  color: var(--kp-muted);
+  line-height: 1.55;
+}
+
+.kp-download-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kp-download-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kp-download-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px;
+  border: 1px solid var(--kp-line);
+  border-radius: 16px;
+  background: var(--kp-panel);
+}
+
+.kp-download-card.is-primary {
+  border-color: rgba(21, 84, 192, 0.28);
+  box-shadow: 0 12px 28px rgba(16, 32, 51, 0.06);
+}
+
+.kp-download-kicker {
+  margin: 0;
+  color: var(--kp-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.kp-download-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--kp-ink);
+}
+
+.kp-download-card p,
+.kp-download-card li {
+  margin: 0;
+  color: var(--kp-muted);
+  line-height: 1.55;
+}
+
+.kp-download-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.kp-download-card .ant-btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.kp-download-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kp-download-steps li {
+  padding: 18px 16px;
+  border: 1px solid var(--kp-line);
+  border-radius: 16px;
+  background: var(--kp-panel);
+}
+
+.kp-download-steps span {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--kp-accent);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.kp-download-steps h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.kp-download-steps p {
+  margin: 0;
+  color: var(--kp-muted);
+  line-height: 1.5;
+}
+
+.kp-download-aside {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kp-download-links {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.kp-download-links li + li {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .kp-download-grid,
+  .kp-download-grid--2,
+  .kp-download-steps,
+  .kp-download-aside {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .kp-download {
+    padding: 24px 16px 56px;
+  }
+
+  .kp-download-hero {
+    padding: 24px 18px;
+  }
+}
