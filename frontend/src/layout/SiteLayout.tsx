@@ -9,6 +9,7 @@ export function SiteLayout() {
     <div className="kp-shell">
       <header className="kp-nav">
         <NavLink to="/" className="kp-brand">
+          <img src="/brand/logo-256.png" alt="" width={28} height={28} />
           Keep Password
         </NavLink>
         <nav className="kp-nav-links">

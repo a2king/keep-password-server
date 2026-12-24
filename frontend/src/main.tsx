@@ -14,12 +14,12 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       theme={{
         algorithm: theme.defaultAlgorithm,
         token: {
-          colorPrimary: "#1A1A1A",
-          colorBgBase: "#F7F7F5",
+          colorPrimary: "#1554C0",
+          colorBgBase: "#F4F7FB",
           colorBgContainer: "#FFFFFF",
-          colorBorder: "#E8E8E6",
-          colorText: "#1A1A1A",
-          colorTextSecondary: "#5A5A58",
+          colorBorder: "#D7E0EA",
+          colorText: "#102033",
+          colorTextSecondary: "#4D5D6E",
           fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
           borderRadius: 10,
         },

@@ -10,9 +10,10 @@ from app.config import Config
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
 DIST = FRONTEND / "dist"
-CRX_ID = "lbkhkkkmnbhnnmimhadmjappokdfkpgd"
-STORE_ID = "0RDCKGQT5LVS"
-FORBIDDEN = (CRX_ID, STORE_ID)
+EDGE_CRX_ID = "lbkhkkkmnbhnnmimhadmjappokdfkpgd"
+EDGE_STORE_ID = "0RDCKGQT5LVS"
+CHROME_STORE_ID = "ecbikdbafaiflkgkniadmgeoklaaadfd"
+FORBIDDEN = (EDGE_CRX_ID, EDGE_STORE_ID, CHROME_STORE_ID)
 TEXT_SUFFIXES = {".css", ".html", ".js", ".json", ".map", ".md", ".ts", ".tsx"}
 
 
@@ -28,10 +29,10 @@ def iter_text_files(*roots: Path):
                 yield path
 
 
-class EdgeStoreEntryTests(unittest.TestCase):
+class StoreEntryTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        db_path = Path(self.tmp.name) / "edge-store.db"
+        db_path = Path(self.tmp.name) / "store-entry.db"
 
         class TestConfig(Config):
             SQLALCHEMY_DATABASE_URI = f"sqlite:///{db_path.as_posix()}"
@@ -43,7 +44,7 @@ class EdgeStoreEntryTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_default_endpoint_redirects_to_detail_page(self):
+    def test_default_edge_endpoint_redirects_to_detail_page(self):
         response = self.client.get("/api/edge-store")
         self.assertEqual(response.status_code, 302)
         location = response.headers.get("Location", "")
@@ -51,9 +52,20 @@ class EdgeStoreEntryTests(unittest.TestCase):
             location.startswith("https://microsoftedge.microsoft.com/addons/detail/"),
             location,
         )
-        self.assertIn(CRX_ID, location)
+        self.assertIn(EDGE_CRX_ID, location)
         self.assertNotIn("/addons/search", location)
         self.assertNotEqual(location.rstrip("/"), "https://microsoftedge.microsoft.com/addons")
+
+    def test_default_chrome_endpoint_redirects_to_detail_page(self):
+        response = self.client.get("/api/chrome-store")
+        self.assertEqual(response.status_code, 302)
+        location = response.headers.get("Location", "")
+        self.assertTrue(
+            location.startswith("https://chromewebstore.google.com/detail/keep-password/"),
+            location,
+        )
+        self.assertIn(CHROME_STORE_ID, location)
+        self.assertNotIn("/search", location)
 
     def test_category_target_is_not_redirected(self):
         self.app.config["EDGE_STORE_URL"] = "https://microsoftedge.microsoft.com/addons"
@@ -62,10 +74,17 @@ class EdgeStoreEntryTests(unittest.TestCase):
         self.app.config["EDGE_STORE_URL"] = "https://microsoftedge.microsoft.com/addons/search"
         response = self.client.get("/api/edge-store")
         self.assertEqual(response.status_code, 404)
+        self.app.config["CHROME_STORE_URL"] = "https://chromewebstore.google.com/"
+        response = self.client.get("/api/chrome-store")
+        self.assertEqual(response.status_code, 404)
+        self.app.config["CHROME_STORE_URL"] = "https://chromewebstore.google.com/search/keep-password"
+        response = self.client.get("/api/chrome-store")
+        self.assertEqual(response.status_code, 404)
 
     def test_site_entry_is_application_endpoint(self):
         text = (FRONTEND / "src" / "site.ts").read_text(encoding="utf-8")
         self.assertIn('export const EDGE_STORE_URL = "/api/edge-store"', text)
+        self.assertIn('export const CHROME_STORE_URL = "/api/chrome-store"', text)
         for needle in FORBIDDEN:
             self.assertNotIn(needle, text)
 
@@ -82,7 +101,8 @@ class EdgeStoreEntryTests(unittest.TestCase):
 
     def test_built_js_html_do_not_embed_store_ids(self):
         self.assertTrue(DIST.is_dir(), "先运行 cd frontend && npm run build")
-        found_entry = False
+        found_edge = False
+        found_chrome = False
         for path in iter_text_files(DIST):
             if path.suffix.lower() not in {".js", ".html", ".css", ".map"}:
                 continue
@@ -90,8 +110,11 @@ class EdgeStoreEntryTests(unittest.TestCase):
             for needle in FORBIDDEN:
                 self.assertNotIn(needle, text, path)
             if path.suffix in {".js", ".html"} and "/api/edge-store" in text:
-                found_entry = True
-        self.assertTrue(found_entry, "构建产物应保留同源 /api/edge-store 入口")
+                found_edge = True
+            if path.suffix in {".js", ".html"} and "/api/chrome-store" in text:
+                found_chrome = True
+        self.assertTrue(found_edge, "构建产物应保留同源 /api/edge-store 入口")
+        self.assertTrue(found_chrome, "构建产物应保留同源 /api/chrome-store 入口")
 
 
 if __name__ == "__main__":

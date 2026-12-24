@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, Space, Typography } from "antd";
 import axios from "axios";
-import { CLIENT_RELEASES_URL, EDGE_STORE_URL } from "../site";
+import { CHROME_STORE_URL, CLIENT_RELEASES_URL, EDGE_STORE_URL } from "../site";
 
 const GITHUB = `${CLIENT_RELEASES_URL}/latest`;
 
@@ -35,8 +35,20 @@ export function DownloadPage() {
 
       <div className="kp-card-panel" style={{ marginBottom: 16 }}>
         <Typography.Title level={4} style={{ marginTop: 0 }}>
+          Chrome 浏览器扩展
+        </Typography.Title>
+        <Button type="primary" href={CHROME_STORE_URL} target="_blank" rel="noreferrer">
+          打开 Chrome 应用商店
+        </Button>
+      </div>
+
+      <div className="kp-card-panel" style={{ marginBottom: 16 }}>
+        <Typography.Title level={4} style={{ marginTop: 0 }}>
           Edge 浏览器扩展
         </Typography.Title>
+        <Typography.Paragraph type="secondary">
+          Edge 扩展目前为私有上架，需先通过商店页连接后才能安装。
+        </Typography.Paragraph>
         <Button type="primary" href={EDGE_STORE_URL} target="_blank" rel="noreferrer">
           打开 Microsoft Edge 加载项
         </Button>

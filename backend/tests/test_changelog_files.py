@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CHANGELOG_DIR = ROOT / "frontend" / "public" / "changelog"
-FORBIDDEN = ("0RDCKGQT5LVS", "lbkhkkkmnbhnnmimhadmjappokdfkpgd")
+FORBIDDEN = ("0RDCKGQT5LVS", "lbkhkkkmnbhnnmimhadmjappokdfkpgd", "ecbikdbafaiflkgkniadmgeoklaaadfd")
 
 
 class ChangelogFilesTests(unittest.TestCase):
